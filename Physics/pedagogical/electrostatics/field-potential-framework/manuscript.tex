@@ -1,0 +1,467 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\begin{document}
+
+\title{\textbf{A Sequential Two-Step Problem-Solving Framework for Field-Potential Relationships in Electrostatics and Mechanics}}
+
+\author{\textbf{Satyarth Mandil}\thanks{Present address: Department of Physics, Indian Institute of Science Education and Research (IISER) Tirupati, Tirupati, Andhra Pradesh, India.}\\[0.5em]
+\small Independent Researcher}
+
+\date{\today}
+
+\maketitle
+
+\begin{abstract}
+The fundamental relationship between an electrostatic field and its scalar potential---expressed along a general spatial path $r$, 1D axis $x$, or surface normal $n$ as $E = -\frac{\partial V}{\partial r}$ or $\vec{E} = -\nabla V$---is frequently reduced in physics instruction to a procedural algebraic computation. This approach causes documented student errors, particularly algebraic sign confusion, misinterpretation of slopes, and difficulty reconstructing potential curves from electric field distributions. This framework restructures standard field-potential intuition into an explicit, sequential procedural algorithm that replaces analogy-based instruction (e.g., ``ball on a hill'') with a native, low-friction alternative. Applied forward ($V \rightarrow E$), Step 1 isolates field direction toward decreasing potential, and Step 2 evaluates field magnitude from the spatial rate of change ($|E| = |\Delta V / \Delta r|$). Applied in reverse ($E \rightarrow V$), Step 1 establishes potential trends along or opposite field lines, and Step 2 maps potential steepness from field intensity. The framework operates natively on scalar graphs, 3D equipotential maps, and continuous charge distributions, while generalizing directly to conservative mechanical forces ($F = -\frac{\partial U}{\partial x}$). Notably, it handles a case the standard differentiation-based approach cannot: constructing a complete field graph from a potential given only as a qualitative curve, with no algebraic expression available to differentiate.
+\end{abstract}
+
+\section{Introduction and Problem-Solving Context}
+
+In intermediate and advanced undergraduate physics, conservative vector fields derived from scalar potentials represent a core topic. For static charge distributions ($\nabla \times \vec{E} = 0$), the electric field relates to scalar potential $V$ via:
+\begin{equation}
+\vec{E} = -\nabla V \quad \text{or in 1D} \quad E(r) = -\frac{\partial V}{\partial r}
+\end{equation}
+
+Throughout this paper, we adopt consistent spatial notation: $r$ represents a general 1D path displacement, $x$ denotes a specific Cartesian coordinate axis, and $n$ specifies orthogonal displacement along a surface normal vector $\hat{n}$ in 3D space.
+
+When taught exclusively through calculus formulas, students commonly run into three specific difficulties. They treat negative signs as computational values rather than as spatial direction vectors \cite{tornkvist1993}; they assume that a high scalar potential $V$ at a point implies a strong electric field $E$ there, when it is the local rate of change of $V$ that determines field strength \cite{maloney2001,pepper2012,li2017,li2018,li2019,maries2022}; and they find themselves unable to construct a potential curve from a field ($E \rightarrow V$) without performing formal indefinite integration, a documented difficulty in intermediate electromagnetism \cite{doughty2014}.
+
+To address these difficulties, instructors frequently employ gravitational analogies such as ``balls rolling down hills.'' The analogy requires a student to construct and maintain a second physical system---gravity, height, and rolling motion---in parallel with the electrostatic scenario actually being analyzed, and this overhead is not merely aesthetic: it carries specific failure modes the two-step framework does not inherit. For a \emph{negative} test charge, the force is directed toward \emph{increasing} potential---the gravitational picture offers no coherent equivalent, since a ball cannot spontaneously roll uphill. In genuinely multi-dimensional landscapes, the notion of a single ``hill'' with one well-defined downhill direction breaks down once more than one local extremum is present. At saddle points specifically, a ball has no well-defined resting or rolling behavior at all, whereas the two-step framework, applied along multiple directions as shown in Section 3.2, correctly and unambiguously resolves the field as zero. These are cases in which the analogy gives no answer, or the wrong one, rather than a less efficient one.
+
+This paper introduces a native, two-step procedural framework that repackages established vector-gradient intuition into an explicit, low-friction visual algorithm operating directly on scalar potential data.
+
+\section{The Core Two-Step Algorithm}
+
+The framework decouples vector direction and magnitude into two independent visual inspection steps.
+
+\subsection{Forward Mode: Finding Electric Field from Potential ($V \rightarrow E$)}
+\begin{itemize}
+    \item \textbf{Step 1: Direction (``Where does $V$ decrease?'')}
+    Examine the region of interest and identify where scalar potential drops. The electric field vector $\vec{E}$ \textbf{always points toward decreasing potential}. \textit{(Magnitude is explicitly ignored during Step 1)}.
+    
+    \item \textbf{Step 2: Magnitude (``How fast does $V$ change?'')}
+    Evaluate the spatial rate of potential change over distance:
+    \begin{equation}
+    |E| = \left| \frac{\Delta V}{\Delta r} \right| \quad \text{(Slope of $V$)}
+    \end{equation}
+    A steep potential slope indicates a strong electric field magnitude; a flat potential region ($\Delta V = 0$) indicates zero field strength ($E = 0$).
+\end{itemize}
+
+\textit{Degenerate case:} If potential is uniform throughout the region under consideration---i.e., no direction exists in which $V$ decreases---this absence is itself diagnostic. Step 1 yields no valid direction of decrease, and Step 2 confirms $\Delta V = 0$ everywhere; the two steps jointly and correctly identify $\vec{E} = 0$ throughout the region, consistent with a completely flat potential landscape.
+
+\subsection{Reverse Mode: Constructing Potential from Electric Field ($E \rightarrow V$)}
+\begin{itemize}
+    \item \textbf{Step 1: Potential Trend}
+    Moving \textbf{along} $\vec{E}$ means potential $V$ \textbf{decreases}. Moving \textbf{opposite} to $\vec{E}$ means potential $V$ \textbf{increases}.
+    
+    \item \textbf{Step 2: Potential Steepness}
+    A strong field ($|E|$ large) produces a steep spatial change in $V$. A weak field produces a gentle change. Zero field ($E=0$) yields a flat potential profile ($\Delta V = 0$).
+\end{itemize}
+
+\textit{Reading Step 1 from a signed $E$-$r$ graph.} When the field is given as a signed $E(r)$ graph rather than as directed arrows, the sign of $E(r)$ at a point directly specifies the direction of $\vec{E}$ along the fixed axis of the graph: $E(r) > 0$ means $\vec{E}$ points along $+\hat{r}$, and $E(r) < 0$ means $\vec{E}$ points along $-\hat{r}$. Once the direction is read off in this way, Step 1 applies exactly as stated above, with no separate rule required. This sign convention depends only on the choice of axis direction, not on any physical property of the field: reversing the $+\hat{r}$ convention flips the sign of $E(r)$ at every point, but leaves the actual physical direction of $\vec{E}$ unchanged.
+
+\section{Mathematical Context, Limitations, and Scope}
+
+\subsection{3D Gradient Alignment}
+In 2D and 3D potential distributions $V(x,y,z)$, potential may decrease along multiple spatial paths. However, $\vec{E}$ points specifically along the path of \textbf{steepest descent}, which lies strictly along the unit normal vector $\hat{n}$ orthogonal to local equipotential surfaces:
+\begin{equation}
+|E| = \left| \frac{\partial V}{\partial n} \right|
+\end{equation}
+
+In multi-dimensional applications, Step 1 must therefore be read as identifying the direction of \emph{steepest} decrease specifically, not merely any direction along which $V$ happens to decrease; multiple non-steepest decreasing directions may exist simultaneously at a given point, only one of which---the direction perpendicular to the local equipotential surface---corresponds to the true field direction.
+
+\subsection{Handling Saddle Points and Extrema ($\nabla V = 0$)}
+A fundamental limitation of applying Step 1 along a single 1D trajectory occurs at saddle points and local spatial extrema (where $\nabla V = 0$). At the midpoint between two identical positive point charges $+q$, inspecting potential strictly along the line joining them shows $V$ increasing in both directions from the center. 
+
+To resolve such equilibrium points, the framework requires inspecting multiple orthogonal directions. Step 1 reveals that potential increases along the charge axis but decreases along the perpendicular bisector, correctly identifying a saddle point. Step 2 then confirms $\frac{\partial V}{\partial n} = 0$, establishing $|E| = 0$. Admitting multi-directional checks at extrema is necessary when applying 1D heuristics to multi-variable spatial fields.
+
+\subsection{Scope and Operational Boundaries}
+This heuristic is designed primarily for monotonic 1D potentials, piecewise linear graphs, and symmetric 3D equipotential distributions. It requires explicit care under the following conditions:
+\begin{itemize}
+    \item \textbf{Non-Conservative / Time-Varying Fields:} The framework relies strictly on $E = -\nabla V$ and does not apply to induced electric fields generated by time-varying magnetic flux ($\nabla \times \vec{E} \neq 0$).
+    \item \textbf{Discontinuous Potentials:} At sharp step discontinuities, spatial derivatives are undefined, requiring piecewise evaluation on separate continuous sub-domains.
+\end{itemize}
+
+\section{Applications and Worked Examples}
+
+\subsection{3D Equipotential Maps}
+\begin{itemize}
+    \item \textbf{Direction (Step 1):} Field lines $\vec{E}$ are everywhere orthogonal to equipotential surfaces, pointing directly from higher-value potential contours to lower-value contours.
+    \item \textbf{Magnitude (Step 2):} Perpendicular contour spacing $\Delta n$ between uniform potential steps $\Delta V$ quantifies local field strength: $|E| \approx |\Delta V / \Delta n|$. Closely spaced contours indicate a high spatial gradient (strong field).
+\end{itemize}
+
+\subsection{Constructing an $E$-$x$ Graph from a $V$-$x$ Graph: A Worked Problem}
+Consider a charge distribution producing the electric potential $V(x)$ shown in Figure~1, a smooth potential well with a single minimum at the origin, symmetric about $x=0$, and asymptotically approaching zero far from the origin. Four points are marked on the $x$-axis: $P$ and $Q$ to the left of center, the origin $O$ itself, and $R$ to the right of center, positioned symmetrically opposite $Q$. \emph{Construct the complete $E(x)$ graph corresponding to this potential.}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=9cm, height=6.5cm,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$V$},
+    xlabel style={anchor=west},
+    ylabel style={anchor=south},
+    xtick=\empty, ytick=\empty,
+    xmin=-3.3, xmax=3.3,
+    ymin=-1.08, ymax=0.42,
+    clip=false,
+    domain=-2.7:2.7,
+    samples=240,
+    smooth,
+]
+\addplot[thick, black] {-1*exp(-x^2/2)};
+\draw[thick] (axis cs:-2,0.025) -- (axis cs:-2,-0.025) node[above=6pt] {$P$};
+\draw[thick] (axis cs:-1,0.025) -- (axis cs:-1,-0.025) node[above=6pt] {$Q$};
+\draw[thick] (axis cs:0,0.025) -- (axis cs:0,-0.025) node[above=6pt, xshift=4pt] {$O$};
+\draw[thick] (axis cs:1,0.025) -- (axis cs:1,-0.025) node[above=6pt] {$R$};
+\end{axis}
+\end{tikzpicture}
+\caption{The potential $V(x)$ produced by the charge distribution, with reference points $P$, $Q$, $O$, and $R$ marked.}
+\end{figure}
+
+No algebraic expression for $V(x)$ is given---only its shape. The two-step framework is applied four times in sequence, each application extending the constructed $E$-$x$ curve further to the right, to build the complete field graph shown in Figure~5.
+
+\textbf{Application 1 (up to $P$):} \textbf{Step 1:} Moving in the $+x$ direction, $V$ decreases, so $\vec{E}$ points in $+x$ ($E>0$). \textbf{Step 2:} Comparing slope magnitudes, the slope is increasing up to $P$, so $|E|$ increases up to $P$. This gives the rising segment shown in Figure~2.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=9cm, height=6.5cm,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$E$},
+    xlabel style={anchor=west},
+    ylabel style={anchor=south},
+    xtick=\empty, ytick=\empty,
+    xmin=-3.3, xmax=3.3,
+    ymin=-0.75, ymax=0.75,
+    clip=false,
+    domain=-2.7:-2,
+    samples=120,
+    smooth,
+]
+\addplot[thick, black] {-x*exp(-x^2/2)};
+\draw[thick] (axis cs:-2,0.02) -- (axis cs:-2,-0.02) node[above=6pt] {$P$};
+\draw[thick] (axis cs:-1,0.02) -- (axis cs:-1,-0.02) node[above=6pt] {$Q$};
+\draw[thick] (axis cs:0,0.02) -- (axis cs:0,-0.02) node[above=6pt, xshift=4pt] {$O$};
+\draw[thick] (axis cs:1,0.02) -- (axis cs:1,-0.02) node[above=6pt] {$R$};
+\end{axis}
+\end{tikzpicture}
+\caption{Constructed $E(x)$ curve after Application 1, extending from the left asymptote to $P$.}
+\end{figure}
+
+\textbf{Application 2 (from $P$ to $Q$):} \textbf{Step 1:} $V$ continues to decrease in $+x$, so $E>0$ throughout. \textbf{Step 2:} The slope magnitude keeps increasing up to $Q$, so $|E|$ keeps increasing up to $Q$. This gives the curve in Figure~3, peaking at $Q$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=9cm, height=6.5cm,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$E$},
+    xlabel style={anchor=west},
+    ylabel style={anchor=south},
+    xtick=\empty, ytick=\empty,
+    xmin=-3.3, xmax=3.3,
+    ymin=-0.75, ymax=0.75,
+    clip=false,
+    domain=-2.7:-1,
+    samples=120,
+    smooth,
+]
+\addplot[thick, black] {-x*exp(-x^2/2)};
+\draw[thick] (axis cs:-2,0.02) -- (axis cs:-2,-0.02) node[above=6pt] {$P$};
+\draw[thick] (axis cs:-1,0.02) -- (axis cs:-1,-0.02) node[above=6pt] {$Q$};
+\draw[thick] (axis cs:0,0.02) -- (axis cs:0,-0.02) node[above=6pt, xshift=4pt] {$O$};
+\draw[thick] (axis cs:1,0.02) -- (axis cs:1,-0.02) node[above=6pt] {$R$};
+\end{axis}
+\end{tikzpicture}
+\caption{Constructed $E(x)$ curve after Application 2, extending to $Q$, the local field maximum.}
+\end{figure}
+
+\textbf{Application 3 (from $Q$ to $O$):} \textbf{Step 1:} $V$ still decreases in $+x$, so $E>0$ still. \textbf{Step 2:} The slope magnitude now decreases toward $O$, reaching zero at the minimum, so $|E|$ decreases back to zero at $O$. This gives the curve in Figure~4.
+
+\textit{Why $E=0$ at $O$ specifically:} $O$ is not an arbitrary point where the field happens to vanish---it is the exact location of $V(x)$'s minimum. At any smooth minimum, the slope $\mathrm{d}V/\mathrm{d}x$ is zero by definition, and since $E=-\mathrm{d}V/\mathrm{d}x$, the field must vanish there as a direct consequence. This is the same principle already established in Section 2 (a flat region of $V$ gives $E=0$) and Section 3.2 (an extremum of $V$ gives $E=0$): $O$ is simply this principle applied at the specific point where the two-step construction happens to reach zero slope.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=9cm, height=6.5cm,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$E$},
+    xlabel style={anchor=west},
+    ylabel style={anchor=south},
+    xtick=\empty, ytick=\empty,
+    xmin=-3.3, xmax=3.3,
+    ymin=-0.75, ymax=0.75,
+    clip=false,
+    domain=-2.7:0,
+    samples=120,
+    smooth,
+]
+\addplot[thick, black] {-x*exp(-x^2/2)};
+\draw[thick] (axis cs:-2,0.02) -- (axis cs:-2,-0.02) node[above=6pt] {$P$};
+\draw[thick] (axis cs:-1,0.02) -- (axis cs:-1,-0.02) node[above=6pt] {$Q$};
+\draw[thick] (axis cs:0,0.02) -- (axis cs:0,-0.02) node[above=6pt, xshift=4pt] {$O$};
+\draw[thick] (axis cs:1,0.02) -- (axis cs:1,-0.02) node[above=6pt] {$R$};
+\end{axis}
+\end{tikzpicture}
+\caption{Constructed $E(x)$ curve after Application 3, extending to $O$, where the field returns to zero.}
+\end{figure}
+
+\textbf{Application 4 (from $O$ onward):} \textbf{Step 1:} Past $O$, $V$ increases in $+x$, so $\vec{E}$ points in $-x$ ($E<0$). \textbf{Step 2:} The slope magnitude increases up to $R$, then decreases beyond it, so $|E|$ grows to a peak at $R$ and then falls. This gives the complete curve in Figure~5.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=9cm, height=6.5cm,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$E$},
+    xlabel style={anchor=west},
+    ylabel style={anchor=south},
+    xtick=\empty, ytick=\empty,
+    xmin=-3.3, xmax=3.3,
+    ymin=-0.75, ymax=0.75,
+    clip=false,
+    domain=-2.7:2.7,
+    samples=240,
+    smooth,
+]
+\addplot[thick, black] {-x*exp(-x^2/2)};
+\draw[thick] (axis cs:-2,0.02) -- (axis cs:-2,-0.02) node[above=6pt] {$P$};
+\draw[thick] (axis cs:-1,0.02) -- (axis cs:-1,-0.02) node[above=6pt] {$Q$};
+\draw[thick] (axis cs:0,0.02) -- (axis cs:0,-0.02) node[above=6pt, xshift=4pt] {$O$};
+\draw[thick] (axis cs:1,0.02) -- (axis cs:1,-0.02) node[above=6pt] {$R$};
+\end{axis}
+\end{tikzpicture}
+\caption{The complete constructed $E(x)$ curve, showing $E>0$ at $P$ and $Q$, $E=0$ at $O$, and $E<0$ at $R$.}
+\end{figure}
+
+Because no algebraic expression for $V(x)$ is provided, the framework's qualitative reasoning fixes the sign pattern, the zero at $O$, and one extremum on each side (near $Q$ and $R$)---but does not pin down the exact curve between these milestones without an explicit functional form; Figure~5 shows one curve consistent with every constraint the framework establishes, not the unique one. This is not a shortcoming specific to the two-step method: any approach faces the same underdetermination, since no formula exists to differentiate or interpolate more precisely from a qualitative sketch alone. What the framework does guarantee, and guarantees quickly, is every feature that determines the graph's essential behavior---direction, location of the zero, and location of both extrema---obtained through a fixed, repeatable procedure rather than freehand guessing. A student applying Steps 1 and 2 arrives at a graph that is qualitatively correct in every respect that matters for physical interpretation, in a fraction of the time a trial-and-error sketch would require, and with no risk of the sign or extremum errors such freehand attempts commonly produce.
+
+\textbf{Why the standard method struggles here.} This problem is difficult to approach through the standard $E=-\mathrm{d}V/\mathrm{d}x$ formula precisely because no algebraic expression for $V(x)$ is provided---only a qualitative curve. A student trained to differentiate a given formula has no formula to differentiate, and is left to either guess or attempt an ad hoc numerical estimate of slope at points along the curve without a structured procedure for doing so. This exposes three concrete weaknesses of formula-first instruction in this problem class: (i) it provides no method at all when $V(x)$ is given graphically rather than algebraically, since indefinite integration and differentiation formulas require an explicit function; (ii) it encourages students to search for a hidden formula to extract from the graph, wasting time on a problem that is meant to be read visually rather than computed; and (iii) even a student fully comfortable with calculus gains no particular advantage here, since the correct approach is graphical inspection rather than symbolic differentiation---the two-step framework, by contrast, is native to exactly this representation and requires no functional form at any stage.
+
+\subsection{Sketching Electric Field Lines from a Family of Equipotential Curves}
+The framework extends naturally from 1D graphs to genuinely two-dimensional problems: given a family of equipotential curves, sketch the electric field lines, a task with its own documented student difficulties \cite{campos2019,belcher2003}. Figure~6 shows five such curves, each labeled with its potential value, increasing from left to right.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=13cm, height=9cm,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$y$},
+    xlabel style={anchor=west},
+    ylabel style={anchor=south},
+    xmin=-0.5, xmax=15.5,
+    ymin=-9, ymax=9,
+    xtick={0,2,4,6,8,10,12,14},
+    ytick={-8,-6,-4,-2,2,4,6,8},
+    clip=false,
+    samples=150,
+]
+% Vertical cutoff line at x=14
+\draw[thick] (axis cs:14,-9) -- (axis cs:14,9);
+
+% Five equipotential parabolas: y^2 = 4x - 8k, k=0,1,2,3,4
+\addplot[thick, red, domain=0:14] {sqrt(4*x-0)};
+\addplot[thick, red, domain=0:14] {-sqrt(4*x-0)};
+
+\addplot[thick, blue, domain=2:14] {sqrt(4*x-8)};
+\addplot[thick, blue, domain=2:14] {-sqrt(4*x-8)};
+
+\addplot[thick, green!60!black, domain=4:14] {sqrt(4*x-16)};
+\addplot[thick, green!60!black, domain=4:14] {-sqrt(4*x-16)};
+
+\addplot[thick, violet, domain=6:14] {sqrt(4*x-24)};
+\addplot[thick, violet, domain=6:14] {-sqrt(4*x-24)};
+
+\addplot[thick, orange!90!black, domain=8:14] {sqrt(4*x-32)};
+\addplot[thick, orange!90!black, domain=8:14] {-sqrt(4*x-32)};
+
+% Labels at the right edge (x=14) for each curve
+\node[red] at (axis cs:14.8,7.5) {$-3\,\text{V}$};
+\node[blue] at (axis cs:14.8,5.0) {$-2\,\text{V}$};
+\node[green!60!black] at (axis cs:14.8,3.0) {$0\,\text{V}$};
+\node[violet] at (axis cs:14.8,1.0) {$4\,\text{V}$};
+\node[orange!90!black] at (axis cs:14.8,-1.2) {$10\,\text{V}$};
+
+\end{axis}
+\end{tikzpicture}
+\caption{A family of equipotential curves, labeled with their potential values.}
+\end{figure}
+
+\textbf{Step 1 (Direction):} Reading left to right across Figure~6, the labeled potential increases. Since $\vec{E}$ points toward decreasing $V$, the field lines must point from right to left throughout the region.
+
+\textbf{Step 2 (Magnitude):} By Step 2, field magnitude is given by the spatial rate of change of potential, $|E| = |\Delta V/\Delta r|$. Here, the spacing $\Delta r$ between consecutive curves is the same at every step, while the potential increment $\Delta V$ labeled between consecutive curves grows larger at each step to the right. Since $\Delta r$ is fixed and $\Delta V$ increases, $|\Delta V/\Delta r|$ increases correspondingly from left to right. Field lines must therefore be drawn increasingly dense toward the right side of the figure.
+
+Since field lines are also required to cross every equipotential curve perpendicularly (as established in Section 3.1), and the whole configuration is symmetric about the horizontal axis, these three constraints---direction from Step 1, increasing density from Step 2, and perpendicularity with symmetry---are sufficient to sketch the complete field line pattern shown in Figure~7.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=13cm, height=9cm,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$y$},
+    xlabel style={anchor=west},
+    ylabel style={anchor=south},
+    xmin=-0.5, xmax=15.5,
+    ymin=-9, ymax=9,
+    xtick={0,2,4,6,8,10,12,14},
+    ytick={-8,-6,-4,-2,2,4,6,8},
+    clip=false,
+    samples=150,
+]
+% Faint background: the equipotential parabolas for reference
+\addplot[thin, gray!50, domain=0:14] {sqrt(4*x-0)};
+\addplot[thin, gray!50, domain=0:14] {-sqrt(4*x-0)};
+\addplot[thin, gray!50, domain=2:14] {sqrt(4*x-8)};
+\addplot[thin, gray!50, domain=2:14] {-sqrt(4*x-8)};
+\addplot[thin, gray!50, domain=4:14] {sqrt(4*x-16)};
+\addplot[thin, gray!50, domain=4:14] {-sqrt(4*x-16)};
+\addplot[thin, gray!50, domain=6:14] {sqrt(4*x-24)};
+\addplot[thin, gray!50, domain=6:14] {-sqrt(4*x-24)};
+\addplot[thin, gray!50, domain=8:14] {sqrt(4*x-32)};
+\addplot[thin, gray!50, domain=8:14] {-sqrt(4*x-32)};
+\draw[thin, gray!50] (axis cs:14,-9) -- (axis cs:14,9);
+
+% Exact field lines: y = A*exp(-x/2), shortened domain to keep them legible
+\foreach \A in {8,6,4,2,-2,-4,-6,-8} {
+\addplot[thick, black, domain=9:0.05, samples=100] {\A*exp(-x/2)};
+}
+
+% Explicit arrows, hardcoded coordinates (tangent to each curve at x=1.2), pointing toward -x
+\draw[-Latex, thick] (axis cs:1.5500,3.6222) -- (axis cs:0.8500,5.1588);
+\draw[-Latex, thick] (axis cs:1.5500,2.7166) -- (axis cs:0.8500,3.8691);
+\draw[-Latex, thick] (axis cs:1.5500,1.8111) -- (axis cs:0.8500,2.5794);
+\draw[-Latex, thick] (axis cs:1.5500,0.9055) -- (axis cs:0.8500,1.2897);
+\draw[-Latex, thick] (axis cs:1.5500,-0.9055) -- (axis cs:0.8500,-1.2897);
+\draw[-Latex, thick] (axis cs:1.5500,-1.8111) -- (axis cs:0.8500,-2.5794);
+\draw[-Latex, thick] (axis cs:1.5500,-2.7166) -- (axis cs:0.8500,-3.8691);
+\draw[-Latex, thick] (axis cs:1.5500,-3.6222) -- (axis cs:0.8500,-5.1588);
+
+\end{axis}
+\end{tikzpicture}
+\caption{Electric field lines constructed from the equipotential family in Figure~6, using the two-step framework: pointing right to left (Step 1), increasing in density toward the right (Step 2), crossing each equipotential curve perpendicularly, and symmetric about the horizontal axis.}
+\end{figure}
+
+\subsection{Extension to Conservative Mechanics}
+Because conservative forces satisfy $F(x) = -\frac{\partial U}{\partial x}$:
+\begin{itemize}
+    \item \textbf{Step 1 (Force Direction):} Conservative force $\vec{F}$ points toward decreasing potential energy $U(x)$ (accelerating systems toward equilibrium).
+    \item \textbf{Step 2 (Force Magnitude):} Force magnitude equals the steepness of the potential energy curve ($|F| = |\Delta U / \Delta x|$).
+\end{itemize}
+
+As a worked example, consider a potential energy curve $U(r)$ with the qualitative shape common to interatomic and intermolecular interaction models: a steep repulsive rise at short separation, a single minimum at some equilibrium separation, and a gentle attractive tail decaying toward zero at large separation---the characteristic shape of the Lennard-Jones potential. Four points are marked on Figure~8: $A$ on the steep repulsive wall, $B$ at the minimum, $C$ just past the minimum on the attractive side, and $D$ far out on the flattening tail.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=11cm, height=7.5cm,
+    axis lines=middle,
+    xlabel={$r$}, ylabel={$U$},
+    xlabel style={anchor=west},
+    ylabel style={anchor=south},
+    xtick=\empty, ytick=\empty,
+    xmin=0.75, xmax=3.3,
+    ymin=-1.5, ymax=7.2,
+    clip=false,
+    domain=0.90:3.1,
+    samples=200,
+    smooth,
+]
+\addplot[thick, black] {4*((1/x)^12-(1/x)^6)};
+\draw[thick] (axis cs:0.95,0.15) -- (axis cs:0.95,-0.15) node[above=6pt] {$A$};
+\draw[thick] (axis cs:1.122,0.15) -- (axis cs:1.122,-0.15) node[above=6pt] {$B$};
+\draw[thick] (axis cs:1.244,0.15) -- (axis cs:1.244,-0.15) node[above=6pt] {$C$};
+\draw[thick] (axis cs:2.2,0.15) -- (axis cs:2.2,-0.15) node[above=6pt] {$D$};
+\end{axis}
+\end{tikzpicture}
+\caption{A potential energy curve with the qualitative shape of the Lennard-Jones potential, with reference points $A$, $B$, $C$, and $D$ marked.}
+\end{figure}
+
+\textbf{Step 1 (Direction):} At $A$, $U$ decreases in the $+r$ direction (moving away from the wall), so $\vec{F}$ points in $+r$: the interaction is repulsive, pushing the particle outward. At $B$, $U$ is at its minimum in every direction, so $\vec{F}=0$: this is the equilibrium separation. At $C$ and $D$, $U$ increases in the $+r$ direction (moving further from the minimum) and therefore decreases in the $-r$ direction, so $\vec{F}$ points in $-r$: the interaction is attractive, pulling the particle back toward equilibrium.
+
+\textbf{Step 2 (Magnitude):} The slope is steepest at $A$, so the repulsive force there is by far the largest in magnitude among the four points. Moving from $B$ through $C$, the slope grows from zero to a local maximum around $C$, so the attractive force peaks there before weakening again. By $D$, the curve has flattened substantially, so the attractive force is small. The ordering by magnitude is thus $A \gg C > D$, with $F=0$ at $B$---the same steep-wall/gentle-tail asymmetry encountered in the electrostatic potential well of Section 4.2, now arising in a mechanical context.
+
+\section{Instructional Implementation and Future Evaluation Perspectives}
+
+This two-step heuristic originated as a self-directed cognitive correction mechanism developed during personal problem-solving in advanced introductory electrostatics. It was subsequently taught, in a single informal session, to a small group of coaching-level students (3--4 individuals). One student reported that the framework made the topic feel notably more intuitive and reduced the cognitive effort required to solve field-potential problems. This particular student had previously expressed difficulty with memorization-heavy, integration-based approaches to the topic and had explicitly sought a more conceptual entry point; the two-step framework appears to have addressed this specific preference. This observation is limited to a single individual and is not presented as evidence that the framework benefits students generally---while this feedback is anecdotal and drawn from an extremely small, non-representative sample, it offers preliminary qualitative support consistent with the framework's design goal.
+
+Because this work is introduced as a structural, procedural framework rather than an empirical cohort study, its primary verification at this stage lies in its mathematical and internal cognitive consistency, as demonstrated in Sections 2--4, rather than in statistical claims about learning outcomes.
+
+The authors' informal experience further suggests the framework may be particularly well-suited to students who actively seek conceptual intuition over memorized procedural rules (e.g., ``do X when Y occurs''), while offering limited additional benefit to students already comfortable with a purely procedural approach. This distinction is proposed here as a hypothesis for future investigation rather than an established finding.
+
+This framework is presented as a structured pedagogical proposal awaiting formal empirical evaluation in classroom settings. Future physics education research may quantify its efficacy by testing student error rates and self-reported conceptual clarity across a statistically meaningful sample, ideally comparing outcomes against traditional formula-based instruction.
+
+\subsection{Proposed Classroom Implementation}
+Independent of formal validation, the two-step structure is designed to translate directly into existing classroom formats without requiring new materials or dedicated class time.
+
+\begin{itemize}
+    \item \textbf{Whiteboard introduction:} The framework can be introduced alongside a single sketched $V(x)$ curve. An instructor marks a point, asks Step 1 (``does $V$ rise or fall here?'') to fix direction, then asks Step 2 (``how steep is it?'') to fix magnitude---requiring no additional apparatus beyond a curve already used in standard instruction.
+    \item \textbf{Tutorial worksheets:} Existing field-from-potential problems can be reformatted as two explicit sub-questions rather than a single combined prompt: (i) ``In which direction does $\vec{E}$ point at this location, and why?'' followed by (ii) ``What is $|E|$ at this location, and how do you know?'' This separation directly mirrors the two-step decomposition and can be layered onto problem sets already in use.
+    \item \textbf{Grading rubric item:} For free-response problems involving field-potential conversion, partial credit can be explicitly allocated to direction (Step 1) and magnitude (Step 2) as separate rubric lines, allowing instructors to diagnose whether a student's error is directional (sign/orientation) or quantitative (rate-of-change), rather than treating an incorrect final answer as a single undifferentiated error. A minimal illustrative rubric for a single field-from-potential problem is shown below:
+
+\begin{center}
+\begin{tabular}{|p{4cm}|p{7cm}|c|}
+\hline
+\textbf{Criterion} & \textbf{Description} & \textbf{Points} \\
+\hline
+Step 1 --- Direction & Correctly identifies the direction of steepest potential decrease (or correct sign convention for reverse mode) & 2 \\
+\hline
+Step 2 --- Magnitude & Correctly evaluates $|\Delta V/\Delta r|$ (or equivalent) to obtain field magnitude & 2 \\
+\hline
+Edge-case handling & Correctly identifies degenerate cases (flat regions, saddle points) where applicable & 1 \\
+\hline
+\textbf{Total} & & \textbf{5} \\
+\hline
+\end{tabular}
+\end{center}
+
+This decomposition allows an instructor to award partial credit precisely where a student's reasoning succeeded, and to identify at a glance whether remediation should focus on directional/sign reasoning or on magnitude estimation.
+\end{itemize}
+These implementation routes require no modification to existing curricula and are intended to make the two-step decomposition explicit within instructional formats instructors are already using.
+
+\section*{Acknowledgments}
+The author used an AI language model (Claude, Anthropic) during manuscript preparation to assist in identifying technical errors, verifying mathematical derivations, and refining structural clarity. The core pedagogical framework, its conceptual design, and all physical derivations and conclusions originate entirely from the author's own independent work; AI assistance was limited strictly to manuscript-level revision and verification, and did not contribute to the conceptual origination of the framework itself.
+
+\begin{thebibliography}{99}
+
+\bibitem{maloney2001} Maloney D P, O'Kuma T L, Hieggelke C J and Van Heuvelen A 2001 \emph{Am. J. Phys.} \textbf{69} S12
+
+\bibitem{pepper2012} Pepper R E, Chasteen S V, Pollock S J and Perkins K K 2012 \emph{Phys. Rev. ST Phys. Educ. Res.} \textbf{8} 010111
+
+\bibitem{li2017} Li J and Singh C 2017 \emph{Eur. J. Phys.} \textbf{38} 055702
+
+\bibitem{li2018} Li J and Singh C 2018 \emph{Eur. J. Phys.} \textbf{39} 045711
+
+\bibitem{li2019} Li J and Singh C 2019 \emph{Phys. Rev. Phys. Educ. Res.} \textbf{15} 010116
+
+\bibitem{tornkvist1993} T\"ornkvist S, Pettersson K A and Transtr\"omer G 1993 \emph{Am. J. Phys.} \textbf{61} 335
+
+\bibitem{maries2022} Maries A, Brundage M J and Singh C 2022 \emph{Phys. Rev. Phys. Educ. Res.} \textbf{18} 020114
+
+\bibitem{doughty2014} Doughty L, McLoughlin E and van Kampen P 2014 \emph{Am. J. Phys.} \textbf{82} 1093
+
+\bibitem{campos2019} Campos E, Zavala G, Zuza K and Guisasola J 2019 \emph{Am. J. Phys.} \textbf{87} 660
+
+\bibitem{belcher2003} Belcher J W and Olbert S 2003 \emph{Am. J. Phys.} \textbf{71} 220
+
+\end{thebibliography}
+
+\end{document}

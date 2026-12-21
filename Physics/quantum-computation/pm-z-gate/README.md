@@ -16,6 +16,8 @@ My numerical recreation of Figure 3(a) from Wang et al., Phys. Rev. Applied 23, 
 
 ![Recreation of Figure 3(a)](figures/fig3a_selectivity.png)
 
+Compare with the Z-gate plot in the [published paper](https://doi.org/10.1103/PhysRevApplied.23.024072) or its free [arXiv preprint](https://arxiv.org/abs/2310.19741).
+
 At resonance, `|cz|²` is close to 1, so the target qubit receives the Z gate.
 
 ### Modulation-strength sweep
